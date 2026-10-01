@@ -15,12 +15,20 @@ O projeto está totalmente configurado para ambientes com **Nix Flakes**:
    ```
    *Isso disponibiliza automaticamente o Node.js v22 e ferramentas necessárias.*
 
-2. **Iniciar o servidor Expo:**
+2. **Compilar o APK Localmente (100% Offline no NixOS):**
+   ```bash
+   build-apk-debug    # Gera APK Debug (rápido, assinado com chave de teste)
+   # ou
+   build-apk          # Gera APK Release (otimizado)
+   ```
+   *O APK será gerado em `android/app/build/outputs/apk/debug/app-debug.apk` ou `release/app-release.apk`.*
+
+3. **Iniciar o servidor Expo:**
    ```bash
    npm start
    ```
 
-3. **Opções de execução:**
+4. **Opções de execução:**
    - **No Celular (Recomendado):** Abra o aplicativo **Expo Go** (Android ou iOS) e aponte a câmera para o QR Code gerado no terminal.
    - **No Navegador:** Pressione `w` no terminal ou execute `npm run web`.
 
