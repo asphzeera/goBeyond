@@ -6,7 +6,7 @@ export const STORAGE_KEYS = {
 };
 
 export const DEFAULT_SETTINGS = {
-  provider: 'gemini' as const,
+  provider: 'deepseek' as const,
   apiKey: process.env.EXPO_PUBLIC_AI_API_KEY || '',
-  model: 'gemini-1.5-flash',
+  model: 'deepseek-chat',
 };

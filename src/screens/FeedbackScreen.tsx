@@ -32,7 +32,7 @@ export const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ onBack, onSucces
     if (!difficulty) {
       Alert.alert(
         'Dificuldade pendente',
-        'Por favor, selecione a dificuldade percebida (de 1 a 5) para que a IA calibre a tarefa.'
+        'Por favor, selecione a dificuldade percebida (de 1 a 5) para que a IA julgue e crie a próxima tarefa.'
       );
       return;
     }
@@ -58,12 +58,12 @@ export const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ onBack, onSucces
         <View style={{ width: 60 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.intro}>
-          <Text style={styles.tag}>LOOP DE FEEDBACK FECHADO</Text>
-          <Text style={styles.title}>Calibração Diária</Text>
+          <Text style={styles.tag}>LOOP DE CALIBRAÇÃO FECHADO</Text>
+          <Text style={styles.title}>Registro Diário</Text>
           <Text style={styles.subtitle}>
-            Seu feedback alimenta o motor de calibração para manter seu hábito na zona de fluxo ideal.
+            Seu registro de execução é avaliado pela IA para formular o próximo passo autêntico de aprendizado.
           </Text>
         </View>
 
@@ -142,21 +142,21 @@ export const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ onBack, onSucces
           <RatingSelector value={difficulty} onChange={setDifficulty} />
         </View>
 
-        {/* Resumo da Regra de Calibração */}
+        {/* Critérios de Calibração */}
         <View style={styles.ruleCard}>
-          <Text style={styles.ruleTitle}>COMO A IA VAI CALIBRAR AMANHÃ:</Text>
+          <Text style={styles.ruleTitle}>CRITÉRIOS DO MOTOR PEDAGÓGICO:</Text>
           <Text style={styles.ruleText}>
-            • Dificuldade 4 ou 5 → Reduz o volume para evitar burnout cognitivo.{'\n'}
-            • Dificuldade 1 ou 2 (concluída) → Aumenta suavemente para gerar avanço.{'\n'}
-            • Dificuldade 3 → Mantém o patamar para sedimentação.{'\n'}
-            • Não concluída → Reduz drasticamente para um micro-passo irrisório.
+            • Dificuldade 4 ou 5 → A IA reduz a carga e cria um pré-requisito elementar.{'\n'}
+            • Dificuldade 1 ou 2 (concluída) → A IA julga o domínio e cria o próximo salto lógico.{'\n'}
+            • Dificuldade 3 → A IA propõe consolidação no mesmo patamar de fluxo.{'\n'}
+            • Não concluída → Redução imediata para um micro-passo de 2 minutos para retomar o ritmo.
           </Text>
         </View>
 
         {/* Botão de Envio */}
         <View style={styles.footer}>
           <Button
-            title={isCalibrating ? 'Calibrando com a IA...' : 'Enviar Feedback & Gerar Tarefa de Amanhã'}
+            title={isCalibrating ? 'Julgando e criando nova tarefa...' : 'Enviar Feedback & Criar Tarefa de Amanhã'}
             onPress={handleSubmit}
             loading={isCalibrating}
           />
@@ -175,37 +175,38 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 16,
-    borderBottomWidth: 1,
+    paddingHorizontal: 18,
+    paddingTop: 14,
+    paddingBottom: 14,
+    borderBottomWidth: 1.5,
     borderBottomColor: colors.surfaceBorder,
+    backgroundColor: colors.background,
   },
   backButton: {
     paddingVertical: 6,
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
   },
   backButtonText: {
-    color: colors.primaryLight,
+    color: colors.text,
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   headerTitle: {
     color: colors.text,
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '800',
   },
   content: {
-    padding: 20,
-    paddingBottom: 40,
+    padding: 22,
+    paddingBottom: 50,
   },
   intro: {
     marginBottom: 20,
   },
   tag: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '800',
-    color: colors.primaryLight,
+    color: colors.accent,
     letterSpacing: 1.3,
     marginBottom: 4,
   },
@@ -222,11 +223,11 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   taskSummaryCard: {
-    marginBottom: 24,
-    backgroundColor: colors.surfaceLight,
+    marginBottom: 22,
+    backgroundColor: colors.surface,
   },
   taskSummaryLabel: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '800',
     color: colors.accent,
     letterSpacing: 1,
@@ -236,10 +237,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.text,
     fontWeight: '600',
-    lineHeight: 22,
+    lineHeight: 23,
   },
   questionSection: {
-    marginBottom: 24,
+    marginBottom: 22,
   },
   questionTitle: {
     fontSize: 16,
@@ -249,7 +250,7 @@ const styles = StyleSheet.create({
   },
   questionSubtitle: {
     fontSize: 13,
-    color: colors.textMuted,
+    color: colors.textSecondary,
     marginBottom: 10,
   },
   statusButtons: {
@@ -260,10 +261,10 @@ const styles = StyleSheet.create({
   statusButton: {
     flex: 1,
     height: 50,
-    backgroundColor: colors.surfaceLight,
-    borderWidth: 1,
+    backgroundColor: colors.surface,
+    borderWidth: 1.5,
     borderColor: colors.surfaceBorder,
-    borderRadius: 12,
+    borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -282,17 +283,17 @@ const styles = StyleSheet.create({
   statusButtonText: {
     fontSize: 15,
     fontWeight: '700',
-    color: colors.textSecondary,
+    color: colors.text,
   },
   statusButtonTextActive: {
-    color: '#FFFFFF',
+    color: colors.background,
   },
   ruleCard: {
-    backgroundColor: '#111726',
-    borderColor: '#1E293B',
-    borderWidth: 1,
+    backgroundColor: colors.surface,
+    borderColor: colors.surfaceBorder,
+    borderWidth: 1.5,
     borderRadius: 12,
-    padding: 14,
+    padding: 15,
     marginBottom: 24,
   },
   ruleTitle: {
@@ -308,6 +309,6 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   footer: {
-    marginTop: 8,
+    marginTop: 6,
   },
 });

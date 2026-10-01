@@ -54,7 +54,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.safeArea}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <AppProvider>
           <MainNavigator />
         </AppProvider>

@@ -23,7 +23,7 @@ export const OnboardingScreen: React.FC = () => {
     if (!goal.trim() || !reason.trim()) {
       Alert.alert(
         'Campos obrigatórios',
-        'Por favor, preencha o seu objetivo e o seu motivo profundo para que a IA possa calibrar sua primeira tarefa.'
+        'Por favor, preencha o seu objetivo e o seu motivo profundo para que a IA possa criar sua primeira tarefa.'
       );
       return;
     }
@@ -37,16 +37,22 @@ export const OnboardingScreen: React.FC = () => {
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       style={styles.keyboardContainer}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
     >
-      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        automaticallyAdjustKeyboardInsets={true}
+      >
         <View style={styles.header}>
-          <Text style={styles.badge}>MUDANÇA DE IDENTIDADE</Text>
+          <Text style={styles.badge}>MUDANÇA DE IDENTIDADE · CADERNO DE CAMPO</Text>
           <Text style={styles.title}>Defina sua Inércia</Text>
           <Text style={styles.subtitle}>
-            O goBeyond utiliza controle em malha fechada. Nós transformamos o seu objetivo abstrato em
-            micro-tarefas irrisórias para construir hábitos no Estado de Fluxo.
+            O goBeyond utiliza controle em malha fechada. A IA avalia o seu propósito e julga o
+            próximo passo exato para mantê-lo no Estado de Fluxo.
           </Text>
         </View>
 
@@ -72,7 +78,7 @@ export const OnboardingScreen: React.FC = () => {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Por que isso é importante para quem você quer se tornar?</Text>
             <Text style={styles.sublabel}>
-              A identidade molda o hábito. Ex: "Quero me tornar um engenheiro criativo e disciplinado"
+              A identidade molda o hábito. Ex: "Quero me tornar um estudante disciplinado e com autonomia"
             </Text>
             <TextInput
               style={[styles.input, styles.textArea]}
@@ -88,12 +94,12 @@ export const OnboardingScreen: React.FC = () => {
 
         <View style={styles.footer}>
           <Button
-            title={isCalibrating ? 'Calibrando primeira tarefa...' : 'Começar Minha Jornada'}
+            title={isCalibrating ? 'Julgando primeiro passo...' : 'Começar Minha Jornada'}
             onPress={handleStart}
             loading={isCalibrating}
           />
           <Text style={styles.hint}>
-            Sua primeira tarefa será propositalmente minúscula (2 a 5 minutos) para eliminar atrito.
+            Sua primeira tarefa será propositalmente minúscula (2 a 5 minutos) para eliminar inércia.
           </Text>
         </View>
       </ScrollView>
@@ -106,39 +112,46 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  container: {
+  scrollContent: {
     flexGrow: 1,
-    padding: 24,
-    justifyContent: 'space-between',
+    paddingHorizontal: 22,
+    paddingTop: 18,
+    paddingBottom: 140, // Espaço extra para o teclado nunca cobrir os inputs
   },
   header: {
-    marginTop: 20,
-    marginBottom: 24,
+    marginTop: 12,
+    marginBottom: 22,
   },
   badge: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '800',
-    color: colors.primaryLight,
-    letterSpacing: 1.5,
+    color: colors.accent,
+    letterSpacing: 1.4,
     marginBottom: 8,
+    textTransform: 'uppercase',
   },
   title: {
-    fontSize: 32,
+    fontSize: 30,
     fontWeight: '800',
     color: colors.text,
-    letterSpacing: -0.5,
-    marginBottom: 10,
+    letterSpacing: -0.4,
+    marginBottom: 8,
   },
   subtitle: {
-    fontSize: 15,
+    fontSize: 14,
     color: colors.textSecondary,
-    lineHeight: 22,
+    lineHeight: 21,
   },
   card: {
-    marginBottom: 24,
+    marginBottom: 20,
+    backgroundColor: colors.surface,
+    borderColor: colors.surfaceBorder,
+    borderWidth: 1.5,
+    borderRadius: 16,
+    padding: 20,
   },
   inputGroup: {
-    marginBottom: 8,
+    marginBottom: 4,
   },
   label: {
     fontSize: 15,
@@ -148,21 +161,22 @@ const styles = StyleSheet.create({
   },
   sublabel: {
     fontSize: 12,
-    color: colors.textMuted,
-    marginBottom: 12,
+    color: colors.textSecondary,
+    marginBottom: 10,
     lineHeight: 17,
   },
   input: {
     backgroundColor: colors.surfaceLight,
     borderWidth: 1,
     borderColor: colors.surfaceBorder,
-    borderRadius: 12,
+    borderRadius: 10,
     padding: 14,
     color: colors.text,
     fontSize: 15,
+    lineHeight: 22,
   },
   textArea: {
-    minHeight: 90,
+    minHeight: 100,
     textAlignVertical: 'top',
   },
   separator: {
@@ -171,8 +185,7 @@ const styles = StyleSheet.create({
     marginVertical: 18,
   },
   footer: {
-    marginTop: 8,
-    marginBottom: 20,
+    marginTop: 6,
   },
   hint: {
     textAlign: 'center',

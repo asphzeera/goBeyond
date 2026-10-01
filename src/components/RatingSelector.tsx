@@ -27,7 +27,7 @@ export const RatingSelector: React.FC<RatingSelectorProps> = ({ value, onChange 
           return (
             <TouchableOpacity
               key={item}
-              activeOpacity={0.7}
+              activeOpacity={0.75}
               onPress={() => onChange(item)}
               style={[
                 styles.ratingButton,
@@ -53,7 +53,7 @@ export const RatingSelector: React.FC<RatingSelectorProps> = ({ value, onChange 
         </View>
       ) : (
         <View style={styles.feedbackContainer}>
-          <Text style={styles.placeholderText}>Selecione de 1 a 5</Text>
+          <Text style={styles.placeholderText}>Selecione a percepção de 1 a 5</Text>
         </View>
       )}
     </View>
@@ -72,16 +72,16 @@ const styles = StyleSheet.create({
   ratingButton: {
     flex: 1,
     height: 52,
-    borderRadius: 12,
+    borderRadius: 10,
     backgroundColor: colors.surfaceLight,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.surfaceBorder,
     justifyContent: 'center',
     alignItems: 'center',
   },
   ratingButtonSelected: {
     backgroundColor: colors.primary,
-    borderColor: colors.primaryLight,
+    borderColor: colors.primary,
   },
   ratingText: {
     fontSize: 18,
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
   ratingTextSelected: {
-    color: '#FFFFFF',
+    color: colors.background,
   },
   feedbackContainer: {
     marginTop: 12,
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
   feedbackText: {
     fontSize: 13,
     color: colors.accent,
-    fontWeight: '500',
+    fontWeight: '700',
   },
   placeholderText: {
     fontSize: 13,

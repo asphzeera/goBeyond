@@ -24,10 +24,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         onOpenSettings={onOpenSettings}
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        {/* Identidade e Objetivo Ativo */}
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        {/* Identidade e Propósito */}
         <View style={styles.identityContainer}>
-          <Text style={styles.identityBadge}>FOCO ATIVO</Text>
+          <Text style={styles.identityBadge}>OBJETIVO & IDENTIDADE</Text>
           <Text style={styles.goalTitle}>{objective?.goal}</Text>
           <Text style={styles.reasonText}>“{objective?.identityReason}”</Text>
         </View>
@@ -35,7 +35,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         {/* Card Principal: A Tarefa do Dia */}
         <Card style={styles.taskCard}>
           <View style={styles.taskHeader}>
-            <View style={styles.pulseDot} />
+            <View style={styles.dot} />
             <Text style={styles.taskLabel}>A TAREFA DE HOJE</Text>
           </View>
 
@@ -45,7 +45,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
           <View style={styles.taskFooter}>
             <Text style={styles.foggModelTag}>
-              MODELO B=MAP · FLUXO CONTÍNUO
+              MODELO B=MAP · CALIBRAÇÃO DINÂMICA
             </Text>
           </View>
         </Card>
@@ -57,15 +57,15 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             onPress={onOpenFeedback}
           />
           <Text style={styles.actionHint}>
-            Execute a tarefa acima e registre a dificuldade para calibrar o próximo dia.
+            Execute a micro-tarefa e registre a percepção de esforço para a IA criar o próximo passo.
           </Text>
         </View>
 
         {/* Histórico Recente de Calibrações */}
         {history.length > 0 && (
           <View style={styles.historySection}>
-            <Text style={styles.historyTitle}>HISTÓRICO DE CALIBRAÇÕES</Text>
-            {history.slice(0, 3).map((item) => {
+            <Text style={styles.historyTitle}>DIÁRIO DE EVOLUÇÃO</Text>
+            {history.slice(0, 4).map((item) => {
               const statusColor =
                 item.completionStatus === 'sim'
                   ? colors.success
@@ -89,11 +89,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                         {statusText}
                       </Text>
                       <Text style={styles.difficultyBadge}>
-                        Dif. {item.difficulty}/5
+                        Dificuldade {item.difficulty}/5
                       </Text>
                     </View>
                   </View>
-                  <Text style={styles.historyTask} numberOfLines={2}>
+                  <Text style={styles.historyTask} numberOfLines={3}>
                     {item.instruction}
                   </Text>
                 </View>
@@ -112,8 +112,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
-    padding: 20,
-    paddingBottom: 40,
+    padding: 22,
+    paddingBottom: 50,
   },
   identityContainer: {
     marginBottom: 20,
@@ -121,63 +121,64 @@ const styles = StyleSheet.create({
   identityBadge: {
     fontSize: 10,
     fontWeight: '800',
-    color: colors.primaryLight,
-    letterSpacing: 1.5,
+    color: colors.accent,
+    letterSpacing: 1.4,
     marginBottom: 4,
   },
   goalTitle: {
-    fontSize: 22,
-    fontWeight: '700',
+    fontSize: 24,
+    fontWeight: '800',
     color: colors.text,
+    letterSpacing: -0.3,
     marginBottom: 4,
   },
   reasonText: {
     fontSize: 13,
     fontStyle: 'italic',
-    color: colors.textMuted,
-    lineHeight: 18,
+    color: colors.textSecondary,
+    lineHeight: 19,
   },
   taskCard: {
     backgroundColor: colors.surface,
     borderColor: colors.surfaceBorder,
     borderWidth: 1.5,
-    borderRadius: 20,
-    padding: 24,
+    borderRadius: 16,
+    padding: 22,
     marginBottom: 24,
-    minHeight: 220,
+    minHeight: 200,
     justifyContent: 'space-between',
   },
   taskHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 16,
+    marginBottom: 14,
   },
-  pulseDot: {
+  dot: {
     width: 8,
     height: 8,
     borderRadius: 4,
     backgroundColor: colors.accent,
   },
   taskLabel: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '800',
     color: colors.accent,
-    letterSpacing: 1.2,
+    letterSpacing: 1.3,
   },
   taskInstruction: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '700',
     color: colors.text,
-    lineHeight: 34,
-    letterSpacing: -0.3,
-    marginVertical: 12,
+    lineHeight: 32,
+    letterSpacing: -0.2,
+    marginVertical: 10,
   },
   taskFooter: {
-    marginTop: 16,
+    marginTop: 14,
     borderTopWidth: 1,
     borderTopColor: colors.surfaceBorder,
-    paddingTop: 14,
+    paddingTop: 12,
   },
   foggModelTag: {
     fontSize: 10,
@@ -186,31 +187,31 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   actionSection: {
-    marginBottom: 32,
+    marginBottom: 28,
   },
   actionHint: {
     textAlign: 'center',
     fontSize: 12,
-    color: colors.textMuted,
+    color: colors.textSecondary,
     marginTop: 10,
     lineHeight: 18,
   },
   historySection: {
-    borderTopWidth: 1,
+    borderTopWidth: 1.5,
     borderTopColor: colors.surfaceBorder,
     paddingTop: 20,
   },
   historyTitle: {
     fontSize: 11,
     fontWeight: '800',
-    color: colors.textMuted,
-    letterSpacing: 1.5,
+    color: colors.textSecondary,
+    letterSpacing: 1.4,
     marginBottom: 14,
   },
   historyItem: {
-    backgroundColor: colors.surfaceLight,
+    backgroundColor: colors.surface,
     borderColor: colors.surfaceBorder,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderRadius: 12,
     padding: 14,
     marginBottom: 10,
@@ -236,12 +237,12 @@ const styles = StyleSheet.create({
   },
   difficultyBadge: {
     fontSize: 12,
-    color: colors.textMuted,
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   historyTask: {
     fontSize: 13,
-    color: colors.textSecondary,
-    lineHeight: 18,
+    color: colors.text,
+    lineHeight: 19,
   },
 });

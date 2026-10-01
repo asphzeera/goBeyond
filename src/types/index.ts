@@ -18,7 +18,7 @@ export interface DailyTask {
   difficulty?: DifficultyRating;
 }
 
-export type AIProvider = 'gemini' | 'openai';
+export type AIProvider = 'deepseek' | 'gemini' | 'openai';
 
 export interface AppSettings {
   provider: AIProvider;

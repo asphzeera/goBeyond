@@ -13,7 +13,7 @@ export const Header: React.FC<HeaderProps> = ({ dayNumber, onOpenSettings }) => 
       <View>
         <Text style={styles.brandTitle}>goBeyond</Text>
         <Text style={styles.brandSubtitle}>
-          {dayNumber ? `CICLO DIÁRIO · DIA ${dayNumber}` : 'AUTODIDATISMO & FLUXO'}
+          {dayNumber ? `CICLO DE ESTUDO · DIA ${dayNumber}` : 'AUTODIDATISMO & FLUXO'}
         </Text>
       </View>
 
@@ -35,37 +35,38 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 16,
-    borderBottomWidth: 1,
+    paddingHorizontal: 22,
+    paddingTop: 14,
+    paddingBottom: 14,
+    borderBottomWidth: 1.5,
     borderBottomColor: colors.surfaceBorder,
+    backgroundColor: colors.background,
   },
   brandTitle: {
     fontSize: 22,
     fontWeight: '800',
     color: colors.text,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   brandSubtitle: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: colors.primaryLight,
-    letterSpacing: 1.2,
+    fontSize: 10,
+    fontWeight: '800',
+    color: colors.accent,
+    letterSpacing: 1.3,
     marginTop: 2,
   },
   settingsButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: colors.surfaceLight,
-    borderWidth: 1,
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    backgroundColor: colors.surface,
+    borderWidth: 1.5,
     borderColor: colors.surfaceBorder,
     justifyContent: 'center',
     alignItems: 'center',
   },
   settingsIcon: {
-    fontSize: 18,
+    fontSize: 17,
     color: colors.textSecondary,
   },
 });

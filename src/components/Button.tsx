@@ -12,7 +12,7 @@ import { colors } from '../theme/colors';
 interface ButtonProps {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'outline' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'danger' | 'accent';
   disabled?: boolean;
   loading?: boolean;
   style?: ViewStyle;
@@ -30,9 +30,16 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const isActionDisabled = disabled || loading;
 
+  const getIndicatorColor = () => {
+    if (variant === 'primary' || variant === 'danger' || variant === 'accent') {
+      return colors.background;
+    }
+    return colors.text;
+  };
+
   return (
     <TouchableOpacity
-      activeOpacity={0.8}
+      activeOpacity={0.82}
       onPress={onPress}
       disabled={isActionDisabled}
       style={[
@@ -43,7 +50,7 @@ export const Button: React.FC<ButtonProps> = ({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'outline' ? colors.primary : '#FFFFFF'} />
+        <ActivityIndicator color={getIndicatorColor()} />
       ) : (
         <Text style={[styles.textBase, styles[`${variant}Text`], textStyle]}>
           {title}
@@ -56,7 +63,7 @@ export const Button: React.FC<ButtonProps> = ({
 const styles = StyleSheet.create({
   base: {
     height: 52,
-    borderRadius: 14,
+    borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 20,
@@ -67,35 +74,41 @@ const styles = StyleSheet.create({
   },
   secondary: {
     backgroundColor: colors.surfaceLight,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.surfaceBorder,
   },
   outline: {
     backgroundColor: 'transparent',
-    borderWidth: 1,
-    borderColor: colors.primary,
+    borderWidth: 1.5,
+    borderColor: colors.text,
   },
   danger: {
     backgroundColor: colors.danger,
+  },
+  accent: {
+    backgroundColor: colors.accent,
   },
   disabled: {
     opacity: 0.45,
   },
   textBase: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 15,
+    fontWeight: '700',
     letterSpacing: 0.3,
   },
   primaryText: {
-    color: '#FFFFFF',
+    color: colors.background,
   },
   secondaryText: {
     color: colors.text,
   },
   outlineText: {
-    color: colors.primaryLight,
+    color: colors.text,
   },
   dangerText: {
+    color: '#FFFFFF',
+  },
+  accentText: {
     color: '#FFFFFF',
   },
 });
