@@ -1,105 +1,64 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { STORAGE_KEYS, DEFAULT_SETTINGS } from '../config/env';
-import { ObjectiveData, DailyTask, AppSettings } from '../types';
+import { STORAGE_KEYS } from '../config/env';
+import {
+  CustomArea,
+  DailyNote,
+  DailyReminder,
+  DailyTodo,
+  FinanceTransaction,
+  Goal,
+  Habit,
+  LearningItem,
+  PlannerBlock,
+  Project,
+} from '../types';
+
+async function loadList<T>(key: string): Promise<T[]> {
+  try {
+    const raw = await AsyncStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T[]) : [];
+  } catch (e) {
+    console.error(`Erro ao carregar ${key}:`, e);
+    return [];
+  }
+}
+
+async function saveList<T>(key: string, items: T[]): Promise<void> {
+  try {
+    await AsyncStorage.setItem(key, JSON.stringify(items));
+  } catch (e) {
+    console.error(`Erro ao salvar ${key}:`, e);
+  }
+}
 
 export const storageService = {
-  async getObjective(): Promise<ObjectiveData | null> {
-    try {
-      const data = await AsyncStorage.getItem(STORAGE_KEYS.OBJECTIVE);
-      return data ? JSON.parse(data) : null;
-    } catch (e) {
-      console.error('Erro ao ler objetivo:', e);
-      return null;
-    }
-  },
+  getTodos: () => loadList<DailyTodo>(STORAGE_KEYS.TODOS),
+  saveTodos: (items: DailyTodo[]) => saveList(STORAGE_KEYS.TODOS, items),
 
-  async saveObjective(objective: ObjectiveData): Promise<void> {
-    try {
-      await AsyncStorage.setItem(STORAGE_KEYS.OBJECTIVE, JSON.stringify(objective));
-    } catch (e) {
-      console.error('Erro ao salvar objetivo:', e);
-      throw e;
-    }
-  },
+  getNotes: () => loadList<DailyNote>(STORAGE_KEYS.NOTES),
+  saveNotes: (items: DailyNote[]) => saveList(STORAGE_KEYS.NOTES, items),
 
-  async getCurrentTask(): Promise<DailyTask | null> {
-    try {
-      const data = await AsyncStorage.getItem(STORAGE_KEYS.CURRENT_TASK);
-      return data ? JSON.parse(data) : null;
-    } catch (e) {
-      console.error('Erro ao ler tarefa atual:', e);
-      return null;
-    }
-  },
+  getReminders: () => loadList<DailyReminder>(STORAGE_KEYS.REMINDERS),
+  saveReminders: (items: DailyReminder[]) => saveList(STORAGE_KEYS.REMINDERS, items),
 
-  async saveCurrentTask(task: DailyTask | null): Promise<void> {
-    try {
-      if (task) {
-        await AsyncStorage.setItem(STORAGE_KEYS.CURRENT_TASK, JSON.stringify(task));
-      } else {
-        await AsyncStorage.removeItem(STORAGE_KEYS.CURRENT_TASK);
-      }
-    } catch (e) {
-      console.error('Erro ao salvar tarefa atual:', e);
-      throw e;
-    }
-  },
+  getPlanner: () => loadList<PlannerBlock>(STORAGE_KEYS.PLANNER),
+  savePlanner: (items: PlannerBlock[]) => saveList(STORAGE_KEYS.PLANNER, items),
 
-  async getHistory(): Promise<DailyTask[]> {
-    try {
-      const data = await AsyncStorage.getItem(STORAGE_KEYS.HISTORY);
-      return data ? JSON.parse(data) : [];
-    } catch (e) {
-      console.error('Erro ao ler histórico:', e);
-      return [];
-    }
-  },
+  getHabits: () => loadList<Habit>(STORAGE_KEYS.HABITS),
+  saveHabits: (items: Habit[]) => saveList(STORAGE_KEYS.HABITS, items),
 
-  async appendToHistory(task: DailyTask): Promise<void> {
-    try {
-      const history = await this.getHistory();
-      // Remove any existing entry for the same day/id to avoid duplicates
-      const filtered = history.filter((t) => t.id !== task.id && t.dayNumber !== task.dayNumber);
-      filtered.unshift(task);
-      await AsyncStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(filtered));
-    } catch (e) {
-      console.error('Erro ao adicionar histórico:', e);
-      throw e;
-    }
-  },
+  getGoals: () => loadList<Goal>(STORAGE_KEYS.GOALS),
+  saveGoals: (items: Goal[]) => saveList(STORAGE_KEYS.GOALS, items),
 
-  async getSettings(): Promise<AppSettings> {
-    try {
-      const data = await AsyncStorage.getItem(STORAGE_KEYS.SETTINGS);
-      if (data) {
-        return { ...DEFAULT_SETTINGS, ...JSON.parse(data) };
-      }
-      return DEFAULT_SETTINGS;
-    } catch (e) {
-      console.error('Erro ao ler configurações:', e);
-      return DEFAULT_SETTINGS;
-    }
-  },
+  getLearning: () => loadList<LearningItem>(STORAGE_KEYS.LEARNING),
+  saveLearning: (items: LearningItem[]) => saveList(STORAGE_KEYS.LEARNING, items),
 
-  async saveSettings(settings: AppSettings): Promise<void> {
-    try {
-      await AsyncStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
-    } catch (e) {
-      console.error('Erro ao salvar configurações:', e);
-      throw e;
-    }
-  },
+  getFinance: () => loadList<FinanceTransaction>(STORAGE_KEYS.FINANCE),
+  saveFinance: (items: FinanceTransaction[]) => saveList(STORAGE_KEYS.FINANCE, items),
 
-  async clearAll(): Promise<void> {
-    try {
-      await AsyncStorage.multiRemove([
-        STORAGE_KEYS.OBJECTIVE,
-        STORAGE_KEYS.CURRENT_TASK,
-        STORAGE_KEYS.HISTORY,
-      ]);
-    } catch (e) {
-      console.error('Erro ao limpar dados:', e);
-      throw e;
-    }
-  },
+  getProjects: () => loadList<Project>(STORAGE_KEYS.PROJECTS),
+  saveProjects: (items: Project[]) => saveList(STORAGE_KEYS.PROJECTS, items),
+
+  getCustomAreas: () => loadList<CustomArea>(STORAGE_KEYS.CUSTOM_AREAS),
+  saveCustomAreas: (items: CustomArea[]) => saveList(STORAGE_KEYS.CUSTOM_AREAS, items),
 };
